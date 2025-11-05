@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+    server:
+        container_name: express-server
+        build:
+            context: ./server
+            dockerfile: Dockerfile
+        ports:
+            - "5000:5000"
+        networks:
+            - fullstack-network
+        restart: unless-stopped
+        
+
+    client:
+        container_name: react-client
+        build:
+            context: ./client
+            dockerfile: Dockerfile
+        ports:
+            - "5174:3000"
+        depends_on:
+            - server
+        networks:
+            - fullstack-network
+        restart: unless-stopped
+
+networks:
+    fullstack-network:
+        driver: bridge
